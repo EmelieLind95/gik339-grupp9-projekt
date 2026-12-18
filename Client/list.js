@@ -9,15 +9,14 @@ h1.classList.add("text-4xl",
 "text-taupe-200",
 'text-center',
 'block-min',
-'w-2x1');
+'w-2x1',
+'p-[4rem]');
 
-const tempList = document.createElement("ul");
+// const tempList = document.createElement("ul");
+// tempList.id = "tempList";
+// tempList.classList.add('rounded-md');
+// document.body.insertAdjacentElement("beforeend", tempList);
 
-tempList.id = "tempList";
-
-tempList.classList.add('rounded-md');
-
-document.body.insertAdjacentElement("beforeend", tempList);
 
 const books = [
     {
@@ -81,28 +80,43 @@ const books = [
       bookGenre: "Deckare" }
   ];
 
-  function renderBooks(books) {
+  function renderBooks(books, list) {
      books.forEach((book) => {
      const li = document.createElement('li');
-     li.id = `book${book.id}`;
 
     li.classList.add(
     'p-5',
-    'border-b',
-    'border-purple-100',
+    'border-[0.5rem]',
+    'border-orange-400',
     'flex',
     'place-content-evenly',
     'bg-cyan-100',
-    'text-center'
+    'text-center',
+    'border-solid'
      );
 
-     const htmLString = `
-     <h3>${book.bookTitle}</h3>
-     <p>${book.author}</p>
-     <p>${book.bookGenre}</p>`;
-     li.insertAdjacentHTML('beforeend', htmLString);
-     tempList.insertAdjacentElement('beforeend', li);
+     const htmlString = `
+      <h3>${book.bookTitle}</h3>
+      <p>${book.author}</p>
+      <p>${book.bookGenre}</p>`;
+
+     li.insertAdjacentHTML("beforeend", htmlString);
+     list.insertAdjacentElement("beforeend", li);
     })
 }
 
-renderBooks(books);
+for (let i = 1; i <= 3; i++) {
+  const ul = document.createElement("ul");
+  ul.id = `bookList${i}`;
+  ul.classList.add(
+  'grid-col-3-gap-4',
+  'my-[1.5rem]',
+  'mr-[3rem]',
+  'ml-[3rem]',
+  'backdrop-opacity-10'
+  );
+  document.body.insertAdjacentElement("beforeend", ul);
+  renderBooks(books, ul);
+}
+
+
