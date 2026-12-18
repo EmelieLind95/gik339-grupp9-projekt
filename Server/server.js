@@ -23,7 +23,8 @@ server.listen(3000, () => console.log('Servern körs'));
 
 server.get('/books', (req, res) => {
     const db = new Database ("./books.db");
-    db.prepare();
+    const books = db.prepare('SELECT * from books').all();
+    res.send(books);
     // const serverRespons = `Du har gjort en ${req.method}--förfrågan till ${req.path}`;
     // res.send(serverRespons);
 });
