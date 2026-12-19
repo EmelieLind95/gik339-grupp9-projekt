@@ -17,19 +17,64 @@ server
 server.listen(3000, () => console.log('Servern körs'));
 
 /* Ska en endpoint för att lägga till en bok POST */
-// server.post('/books', ())
+server.post("/books", (req, res) => {
+ 
+  const bookTitle = req.body.bookTitle;
+  const bookAuthor =req.body.bookAuthor;
+  const bookGenre = req.body.bookGenre;
+  const bookRating= req.body.bookRating ?? null;
+  const bookStatusSet = req.body.bookStatusSet;
+  
+
+  // kontrollerar att bookTitel, bookAuthor, bookGenre och bookStatus finns, annars felkod 422.
+  if (!bookTitle || !bookAuthor || !bookGenre || !bookStatusSet){
+    return res.status(422).send({ error: "Saknas indata" });
+    }
+  const db = new Database ("./books.db");
+  const newBook = {
+    bookTitle,
+    bookAuthor,
+    bookGenre,
+    bookRating,
+    bookStatusSet
+
+  };
+  //koden som spara ner det till databasen
+  db.prepare('INSERT INTO books (bookTitle,bookAuthor,bookGenre,bookRating,bookstatusSet) VALUES (@bookTitle,@bookAuthor,@bookGenre,@bookRating, @bookStatusSet)')
+     .run(newBook);
+     
+  db.close();
+  res.status(201).send(newBook);
+
+});
 
 /* Ska en endpoint för att hämta en bok GET */
-
 server.get('/books', (req, res) => {
     const db = new Database ("./books.db");
     const books = db.prepare('SELECT * from books').all();
+    db.close();
     res.send(books);
-    // const serverRespons = `Du har gjort en ${req.method}--förfrågan till ${req.path}`;
-    // res.send(serverRespons);
+    
 });
 
 /* Ska en endpoint för att Ändra en bok PUT */
 
-
 /* Ska en endpoint för att Ta bort en bok DELETE */
+server.delete('/books/:id', (req, res) => {
+    const id =req.params.id;
+    const db = new Database ("./books.db");
+
+    const book = db.prepare('SELECT * FROM books WHERE id = ?').get(id);
+
+    if (!book) {
+    db.close();
+    return res.status(404).json({ error: "finner inget id" });
+    }
+
+  db.prepare('DELETE from books WHERE id= ?').run(id);
+  db.close();
+  res.status(200).send(book); 
+   
+});
+
+

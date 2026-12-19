@@ -15,7 +15,7 @@ db.exec(
 db.exec(
     `INSERT INTO books(bookTitle,bookAuthor,bookGenre,bookStatusSet,bookRating) 
      VALUES 
-     ('The girl that fell','Emelie Lind', 'Thriller', 'read', 1),
+     ('The girl that fell','Emelie Lind', 'fiction', 'read', 1),
      ('The girl that cried to Hans Zimmer', 'Frida Danils', 'Fantasy', 'wantToRead', NULL ),
-     ('How to survive Leos Lekland', 'Anna Norell', 'Komedi', 'currentlyReading', NULL)`
+     ('How to survive Leos Lekland', 'Anna Norell', 'adventure', 'currentlyReading', NULL)`
 );
