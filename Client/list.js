@@ -1,11 +1,19 @@
-const applicationTitle = document.querySelector("title").textContent= "Min Boklust";
+const applicationTitle = document.querySelector("title").textContent= "Min Boklista";
+
+const h1Div = document.createElement("div");
+h1Div.classList.add(
+"grid",
+'grid-row-4');
+document.body.insertAdjacentElement("beforeend", h1Div);
+
 const h1 = document.createElement("h1");
 h1.textContent = applicationTitle; 
-document.body.insertAdjacentElement("afterbegin", h1); 
+h1Div.insertAdjacentElement("afterbegin", h1); 
 
 h1.classList.add("text-4xl", 
 "font-bold", 
 "mb-4", 
+'text-9x1',
 "text-taupe-200",
 'text-center',
 'block-min',
@@ -80,6 +88,7 @@ const books = [
       bookGenre: "Deckare" }
   ];
 
+  //Hover fungerar på tabellrader, div, p
   function renderBooks(books, list) {
      books.forEach((book) => {
      const li = document.createElement('li');
@@ -88,16 +97,14 @@ const books = [
     'p-5',
     'border-[0.5rem]',
     'border-orange-400',
-    'flex',
-    'place-content-evenly',
     'bg-cyan-100',
     'text-center',
     'border-solid'
      );
 
      const htmlString = `
-      <h3>${book.bookTitle}</h3>
-      <p>${book.author}</p>
+      <h3>${book.bookTitle} </h3>
+      <p>${book.author} </p>
       <p>${book.bookGenre}</p>`;
 
      li.insertAdjacentHTML("beforeend", htmlString);
@@ -105,17 +112,23 @@ const books = [
     })
 }
 
+const wrapper = document.createElement("div");
+wrapper.classList.add(
+"grid", 
+"grid-cols-3", 
+"gap-4");
+document.body.insertAdjacentElement("beforeend", wrapper);
+
 for (let i = 1; i <= 3; i++) {
   const ul = document.createElement("ul");
   ul.id = `bookList${i}`;
   ul.classList.add(
-  'grid-col-3-gap-4',
   'my-[1.5rem]',
   'mr-[3rem]',
   'ml-[3rem]',
   'backdrop-opacity-10'
   );
-  document.body.insertAdjacentElement("beforeend", ul);
+  wrapper.insertAdjacentElement("beforeend", ul);
   renderBooks(books, ul);
 }
 
