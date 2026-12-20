@@ -71,7 +71,6 @@ server.get("/books/:id", (req, res) => {
   res.status(200).send(book);
 });
 
-
 /* Ska en endpoint för att Ändra en bok PUT */
 server.put("/books/:id", (req,res) =>{
   const id = req.body.id;
@@ -112,8 +111,6 @@ server.put("/books/:id", (req,res) =>{
   }
   res.status(200).send(changedBook);
 });
-
-  
 
 /* Ska en endpoint för att Ta bort en bok DELETE */
 server.delete('/books/:id', (req, res) => {
