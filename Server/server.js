@@ -19,18 +19,21 @@ server.listen(3000, () => console.log('Servern körs'));
 /* Ska en endpoint för att lägga till en bok POST */
 server.post("/books", (req, res) => {
  
+ let db;
+  try{
+ 
   const bookTitle = req.body.bookTitle;
   const bookAuthor =req.body.bookAuthor;
   const bookGenre = req.body.bookGenre;
   const bookRating= req.body.bookRating ?? null;
   const bookStatusSet = req.body.bookStatusSet;
-  
 
   // kontrollerar att bookTitel, bookAuthor, bookGenre och bookStatus finns, annars felkod 422.
   if (!bookTitle || !bookAuthor || !bookGenre || !bookStatusSet){
     return res.status(422).send({ error: "Saknas indata" });
     }
-  const db = new Database ("./books.db");
+
+  db = new Database ("./books.db");
   const newBook = {
     bookTitle,
     bookAuthor,
@@ -40,11 +43,17 @@ server.post("/books", (req, res) => {
 
   };
   //koden som spara ner det till databasen
-  db.prepare('INSERT INTO books (bookTitle,bookAuthor,bookGenre,bookRating,bookstatusSet) VALUES (@bookTitle,@bookAuthor,@bookGenre,@bookRating, @bookStatusSet)')
-     .run(newBook);
-     
-  db.close();
+  newBook.id = db.prepare('INSERT INTO books (bookTitle,bookAuthor,bookGenre,bookRating,bookStatusSet) VALUES (@bookTitle,@bookAuthor,@bookGenre,@bookRating, @bookStatusSet)')
+     .run(newBook).lastInsertRowid;   
+  // db.close();
   res.status(201).send(newBook);
+}catch(error){
+  // db.close();
+  console.error(error);
+  res.status(500).send({error: 'oväntat fel'});
+}finally {
+    if (db) db.close(); 
+  }
 
 });
 
