@@ -35,7 +35,7 @@ bookStatuses.forEach((bookStatus) =>{
     "my-[1.5rem]",
     "mr-[2rem]",
     "ml-[2rem]",
-    // "overflow-hidden",
+    "overflow-hidden",
     "rounded-xl",
     "border-orange-400",
     "border-7",
