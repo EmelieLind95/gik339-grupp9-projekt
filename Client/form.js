@@ -33,7 +33,7 @@ function handleSubmit(e) {
   };
 
   console.log(bookObject);
-  fetch("/books", {
+  fetch("http://localhost:3000/books", {
     method: "POST",
     body: JSON.stringify(bookObject),
     headers: {
