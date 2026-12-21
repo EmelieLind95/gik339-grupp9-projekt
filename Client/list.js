@@ -36,10 +36,7 @@ bookStatuses.forEach((bookStatus) =>{
     "mr-[2rem]",
     "ml-[2rem]",
     "overflow-hidden",
-    "rounded-xl",
-    "border-orange-400",
-    "border-7",
-  );
+  'mb-[4rem]');
   wrapper.insertAdjacentElement("beforeend", ul);
 
 });
@@ -141,7 +138,14 @@ function createBookElement(book) {
       <p>${book.bookRating}</p>`;
   const li = document.createElement("li");
 
-  li.classList.add("p-5", "bg-cyan-100", "text-center", "hover:bg-orange-200");
+  li.classList.add("p-5", 
+    "bg-cyan-100", 
+    "text-center", 
+    "hover:bg-orange-200",
+    "rounded-xl",
+    "border-orange-400",
+    "border-7",
+  );
 
   li.insertAdjacentHTML("beforeend", htmlString);
   const list = document.getElementById(`bookList${book.bookStatus}`);
