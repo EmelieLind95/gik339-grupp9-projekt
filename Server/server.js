@@ -26,7 +26,7 @@ server.post("/books", (req, res) => {
   const bookAuthor =req.body.bookAuthor;
   const bookGenre = req.body.bookGenre;
   const bookRating= req.body.bookRating ?? null;
-  const bookStatusSet = req.body.bookStatusSet;
+  const bookStatus = req.body.bookStatus;
 
   // kontrollerar att bookTitel, bookAuthor, bookGenre och bookStatus finns, annars felkod 422.
   if (!bookTitle || !bookAuthor || !bookGenre || !bookStatusSet){
@@ -39,11 +39,11 @@ server.post("/books", (req, res) => {
     bookAuthor,
     bookGenre,
     bookRating,
-    bookStatusSet
+    bookStatus
 
   };
   //koden som spara ner det till databasen
-  newBook.id = db.prepare('INSERT INTO books (bookTitle,bookAuthor,bookGenre,bookRating,bookStatusSet) VALUES (@bookTitle,@bookAuthor,@bookGenre,@bookRating, @bookStatusSet)')
+  newBook.id = db.prepare('INSERT INTO books (bookTitle,bookAuthor,bookGenre,bookRating,bookStatus) VALUES (@bookTitle,@bookAuthor,@bookGenre,@bookRating, @bookStatusSet)')
      .run(newBook).lastInsertRowid;   
   // db.close();
   res.status(201).send(newBook);
@@ -87,7 +87,7 @@ server.put("/books/:id", (req,res) =>{
   const bookAuthor =req.body.bookAuthor;
   const bookGenre = req.body.bookGenre;
   const bookRating= req.body.bookRating ?? null;
-  const bookStatusSet = req.body.bookStatusSet;
+  const bookStatus = req.body.bookStatus;
  
   if ( !id || !bookTitle || !bookAuthor || !bookGenre || !bookStatusSet){
     return res.status(422).send({ error: "Saknas indata" });
@@ -99,7 +99,7 @@ server.put("/books/:id", (req,res) =>{
     bookAuthor,
     bookGenre,
     bookRating,
-    bookStatusSet
+    bookStatus
 
   }
     
@@ -112,7 +112,7 @@ server.put("/books/:id", (req,res) =>{
         bookAuthor = @bookAuthor,
         bookGenre = @bookGenre,
         bookRating = @bookRating,
-        bookStatusSet = @bookStatusSet
+        bookStatus = @bookStatus
     WHERE id = @id `).run(changedBook);
    db.close();
    if (changes.changes === 0) {
