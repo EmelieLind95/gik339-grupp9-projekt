@@ -18,7 +18,8 @@ h1.classList.add("text-4xl",
 'text-center',
 'block-min',
 'w-2x1',
-'p-[4rem]');
+'p-[4rem]',
+'overflow-hidden');
 
 // const tempList = document.createElement("ul");
 // tempList.id = "tempList";
@@ -95,11 +96,9 @@ const books = [
 
     li.classList.add(
     'p-5',
-    'border-[0.5rem]',
-    'border-orange-400',
     'bg-cyan-100',
     'text-center',
-    'border-solid'
+    'hover:bg-orange-200'
      );
 
      const htmlString = `
@@ -116,17 +115,23 @@ const wrapper = document.createElement("div");
 wrapper.classList.add(
 "grid", 
 "grid-cols-3", 
-"gap-4");
+"gap-1",
+'shadow-lg',
+'shadow-md');
 document.body.insertAdjacentElement("beforeend", wrapper);
 
+
 for (let i = 1; i <= 3; i++) {
-  const ul = document.createElement("ul");
+  const ul = document.createElement('ul');
   ul.id = `bookList${i}`;
   ul.classList.add(
   'my-[1.5rem]',
-  'mr-[3rem]',
-  'ml-[3rem]',
-  'backdrop-opacity-10'
+  'mr-[2rem]',
+  'ml-[2rem]',
+  'overflow-hidden',
+  'rounded-xl', 
+  'border-orange-400',
+  'border-7'
   );
   wrapper.insertAdjacentElement("beforeend", ul);
   renderBooks(books, ul);
