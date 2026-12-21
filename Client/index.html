@@ -11,6 +11,72 @@
     <header></header>
     <main>
       <!-- Anna, Formulär C och U  START-->
+      <div id="form-container">
+        <form id="book-form">
+          <label for="bookTitle">Titel</label>
+          <input
+            type="text"
+            id="bookTitle"
+            name="bookTitle"
+            class="textfield"
+          />
+
+          <label for="bookAuthor">Författare</label>
+          <input
+            type="text"
+            id="bookAuthor"
+            name="bookAuthor"
+            class="textfield"
+          />
+
+          <!-- Lista med val för genre -->
+          <label for="bookGenre">Välj en genre:</label>
+          <select id="bookGenre" name="bookGenre">
+            <option value="Fantasy">Fantasy</option>
+            <option value="crime">Deckare</option>
+            <option value="fiction">Roman</option>
+            <option value="adventure">Äventyr</option>
+          </select>
+
+          <!-- Radiobuttons för att välja bokstatus. -->
+          <fieldset id="bookStatusSet">
+            <legend>Status</legend>
+            <input
+              id="wantToRead"
+              type="radio"
+              name="bookStatus"
+              value="wantToRead"
+            />
+            <label for="wantToRead">Vill läsa</label>
+            <input
+              id="currentlyReading"
+              type="radio"
+              name="bookStatus"
+              value="currentlyReading"
+            />
+            <label for="currentlyReading">Läser</label>
+            <input id="read" type="radio" name="bookStatus" value="read" />
+            <label for="read">Läst</label>
+          </fieldset>
+
+          <!-- Fem stjärnor/böcker att välja mellan för rating-->
+          <fieldset id="bookRating">
+            <legend>Omdöme för läst bok</legend>
+            <input id="bookRating1" type="radio" name="rating" value="1" />
+            <label for="bookRating1">1</label>
+            <input id="bookRating2" type="radio" name="rating" value="2" />
+            <label for="bookRating2">2</label>
+            <input id="bookRating3" type="radio" name="rating" value="3" />
+            <label for="bookRating3">3</label>
+            <input id="bookRating4" type="radio" name="rating" value="4" />
+            <label for="bookRating4">4</label>
+            <input id="bookRating5" type="radio" name="rating" value="5" />
+            <label for="bookRating5">5</label>
+          </fieldset>
+
+          <button id="addBookButton">Lägg till</button>
+        </form>
+      </div>
       <!-- Anna: SLUT -->
 
       <!-- Frida: R och D Boklista (tre statuskolumner) START -->
