@@ -11,27 +11,27 @@
     <header></header>
     <main>
       <!-- Anna, Formulär C och U  START-->
-      <div id="form-container">
-        <form id="book-form">
-          <label for="bookTitle">Titel</label>
+      <div id="form-container" class="grid">
+        <form id="book-form" class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]">
+          <label for="bookTitle" class="m-[1rem]">Titel</label>
           <input
             type="text"
             id="bookTitle"
             name="bookTitle"
-            class="textfield"
+            class="textfield bg-white rounded-xl hover:bg-cyan-300"
           />
 
-          <label for="bookAuthor">Författare</label>
+          <label for="bookAuthor" class="mt-[1rem]">Författare</label>
           <input
             type="text"
             id="bookAuthor"
             name="bookAuthor"
-            class="textfield"
+            class="textfield bg-white rounded-xl mb-[1rem] hover:bg-cyan-300 hover:bg-cyan-300"
           />
 
           <!-- Lista med val för genre -->
           <label for="bookGenre">Välj en genre:</label>
-          <select id="bookGenre" name="bookGenre">
+          <select id="bookGenre" name="bookGenre" class="bg-white rounded-xl p-[1%]">
             <option value="Fantasy">Fantasy</option>
             <option value="crime">Deckare</option>
             <option value="fiction">Roman</option>
@@ -39,7 +39,7 @@
           </select>
 
           <!-- Radiobuttons för att välja bokstatus. -->
-          <fieldset id="bookStatusSet">
+          <fieldset id="bookStatusSet" class="mt-[1rem] mb-[1rem]">
             <legend>Status</legend>
             <input
               id="wantToRead"
@@ -74,7 +74,7 @@
             <label for="bookRating5">5</label>
           </fieldset>
 
-          <button id="addBookButton">Lägg till</button>
+          <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400 justify-center ml-[45%] mt-[2rem]">Lägg till</button>
         </form>
       </div>
       <!-- Anna: SLUT -->
