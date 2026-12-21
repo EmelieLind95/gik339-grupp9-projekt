@@ -9,11 +9,11 @@ db.exec(
      bookTitle TEXT NOT NULL,
      bookAuthor TEXT NOT NULL,
      bookGenre TEXT NOT NULL,
-     bookStatusSet TEXT NOT NULL,
+     bookStatus TEXT NOT NULL,
      bookRating  INTEGER CHECK(bookRating between 1 AND 5))`  
 );
 db.exec(
-    `INSERT INTO books(bookTitle,bookAuthor,bookGenre,bookStatusSet,bookRating) 
+    `INSERT INTO books(bookTitle,bookAuthor,bookGenre,bookStatus,bookRating) 
      VALUES 
      ('The girl that fell','Emelie Lind', 'fiction', 'read', 1),
      ('The girl that cried to Hans Zimmer', 'Frida Danils', 'Fantasy', 'wantToRead', NULL ),

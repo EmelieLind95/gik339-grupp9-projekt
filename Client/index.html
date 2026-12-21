@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EnBokGorDigKlok</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body class="bg-linear-to-r from-cyan-500 to-blue-500">
     <header></header>
@@ -75,6 +75,11 @@
           </fieldset>
 
           <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400 justify-center ml-[45%] mt-[2rem]">Lägg till</button>
+          <div id="form-buttons">
+            <button type="submit" id="saveBookButton">Spara</button>
+            <button type="reset" id="resetBookButton">Återställ</button>
+            <button type="button" id="cancelBookButton">Avbryt</button>
+          </div>
         </form>
       </div>
       <!-- Anna: SLUT -->
@@ -82,7 +87,7 @@
       <!-- Frida: R och D Boklista (tre statuskolumner) START -->
       <!-- Frida: SLUT -->
     </main>
-      <script src="list.js"></script>
-      <script src="form.js"></script>
+    <script src="list.js"></script>
+    <script src="form.js"></script>
   </body>
 </html>
