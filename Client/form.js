@@ -46,9 +46,15 @@ function showBookInfo(){
    <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>`
 }
 
-function showBookForm(){
+function showBookForm(id){
+  bookFormElement.classlist.remove("hidden")
+  if (id !== undefined && id !== null){
+    const book=books.find((book) =>Number(book.id)===Number(id));
+    document.getElementById("formTitle").textContent=`Redigera bok`
+
+  }
+  
  
- bookFormElement.classlist.remove("hidden")
 }
 
 function hideBookForm(){
