@@ -131,12 +131,12 @@ function renderBooks(books) {
   });
 }
 function createBookElement(book) {
-  const htmlString = `
-      <h3>${book.bookTitle} </h3>
-      <p>${book.bookAuthor} </p>
-      <p>${book.bookGenre}</p>
-      <p>${book.bookStatus}</p>
-      <p>${book.bookRating}</p>`;
+  const bookElement = `
+      <h3>${book.bookTitle} </h3>`;
+      // <p>${book.bookAuthor} </p>
+      // <p>${book.bookGenre}</p>
+      // <p>${book.bookStatus}</p>
+      // <p>${book.bookRating}</p>
   const li = document.createElement("li");
 
   li.classList.add("p-5", 
@@ -148,12 +148,11 @@ function createBookElement(book) {
     "border-7",
   );
 
-  li.insertAdjacentHTML("beforeend", htmlString);
+  li.insertAdjacentHTML("beforeend", bookElement);
   const list = document.getElementById(`bookList${book.bookStatus}`);
   console.log(book.bookStatus, list);
   list.insertAdjacentElement("beforeend", li);
 }
-
 
 getBooks().then(renderBooks);
 
