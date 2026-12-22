@@ -51,11 +51,23 @@ function showBookForm(id){
   bookFormElement.classlist.remove("hidden")
   if (id !== undefined && id !== null){
     const book=books.find((book) =>Number(book.id)===Number(id));
-    document.getElementById("formTitle").textContent=`Redigera bok`
+    document.getElementById("formTitle").textContent=`Redigera bok`;
+    bookFormElement.bookId.id =book.bookId;
+    bookFormElement.bookTitle.value = book.bookTitle;
+    bookFormElement.bookAuthor.value = book.bookAuthor;
+    bookFormElement.bookGenre.value = book.bookGenre;
+    bookFormElement.bookRating.value = book.bookRating;
+    bookFormElement.bookStatus.value = book.bookStatus;
 
-  }
   
- 
+  }
+  else{
+    document.getElementById("formTitle").textContent=`Lägg till bok`;
+    bookFormElement.bookId.value = null;
+    bookFormElement.reset();
+  } 
+  document.getElementById("form-container").classList.add("hidden");
+  
 }
 
 function hideBookForm(){

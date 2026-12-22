@@ -110,27 +110,20 @@ bookStatuses.forEach((bookStatus) =>{
 // ];
 
 //Hämtar alla böcker från backend
-async function getBooks() {
+async function renderBooks() {
   const response = await fetch("http://localhost:3000/books");
   console.log("TEst" + response);
   const serverBooks = await response.json();
   serverBooks.map((book)=> books.push(book));
+  books.forEach((book) => {
+    createBookElement(book);
+    console.log(book);
+    });
 
   return books;
   
 }
 
-//Hover fungerar på tabellrader, div, p
-function renderBooks(books) {
-  // bookStatuses.forEach((status) => {
-  //   document.getElementById(bookStatus).innerHTML = "";
-  // });
-
-  books.forEach((book) => {
-   createBookElement(book);
-   console.log(book);
-  });
-}
 //Skapar bookelementet och lägger det i en lista, det som syns i webbläsaren. 
 function createBookElement(book) {
   const bookElement = `
@@ -157,7 +150,7 @@ function createBookElement(book) {
   list.insertAdjacentElement("beforeend", li);
 }
 
-getBooks().then(renderBooks);
+renderBooks();
 
 
 
