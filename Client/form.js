@@ -41,3 +41,19 @@ function handleSubmit(e) {
     },
   });
 }
+function showBookInfo(){
+  `<button type = "button" id ="EditButton" class = "bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Redigera</button>
+   <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>`
+}
+
+function showBookForm(){
+ 
+ bookFormElement.classlist.remove("hidden")
+}
+
+function hideBookForm(){
+  bookFormElement.classList.add("hidden");
+  
+}
+
+
