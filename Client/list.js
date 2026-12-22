@@ -8,7 +8,6 @@ document.body.insertAdjacentElement("beforeend", h1Div);
 const h1 = document.createElement("h1");
 h1.textContent = applicationTitle;
 h1.classList.add(
-  "text-4xl",
   "font-bold",
   "mb-4",
   "text-9x1",
@@ -140,7 +139,7 @@ function createBookElement(book) {
       // <p>${book.bookStatus}</p>
       // <p>${book.bookRating}</p>
   const li = document.createElement("li");
-  li.addEventListener('click', () => showBookInfo(book));
+  li.addEventListener('click', () => showBookInfo(book.id));
 
   li.classList.add("p-5", 
     "bg-cyan-100", 

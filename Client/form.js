@@ -41,10 +41,31 @@ function handleSubmit(e) {
     },
   });
 }
-function showBookInfo(book){
-  const booksInfo = 
-  `<button type = "button" id ="EditButton" class = "bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Redigera</button>
-   <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>`
+function showBookInfo(id){
+  const divBookInfo = document.getElementById("divBookInfo");
+  const book = books.find((book) => Number(book.id) === Number(id));
+  console.log(book);
+
+
+  // bookDetailsElement.classList.remove('hidden');
+  if (book !== undefined && book !== null) {
+   
+    divBookInfo.innerHTML =
+    `<div class='book-details-header'>Bokinformation</div> 
+    <div><h3 class="font-bold text-cyan-800">${book.bookTitle} </h3> </div>
+      <div>
+        <p>Skriven av: ${book.bookAuthor}</p>
+        <p>Genre: ${book.bookGenre}</p>
+        <p>Status${book.bookStatus}</p>
+        <p>Betyg: ${book.bookRating}</p>
+      </div>
+      <div>
+        <button type="button" id="editBookDetails" class="bg-cyan-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
+        <button type="button" id="eraseBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Radera</button>
+      </div>
+      `;
+  }
+  
 }
 
 function showBookForm(id){
