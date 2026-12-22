@@ -138,6 +138,7 @@ function createBookElement(book) {
       // <p>${book.bookStatus}</p>
       // <p>${book.bookRating}</p>
   const li = document.createElement("li");
+  li.addEventListener('click', () => showBookInfo(book));
 
   li.classList.add("p-5", 
     "bg-cyan-100", 
@@ -145,7 +146,7 @@ function createBookElement(book) {
     "hover:bg-orange-200",
     "rounded-xl",
     "border-orange-400",
-    "border-7",
+    "border-7"
   );
 
   li.insertAdjacentHTML("beforeend", bookElement);
