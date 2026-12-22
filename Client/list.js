@@ -136,7 +136,8 @@ function createBookElement(book) {
       <p>${book.bookAuthor} </p>
       <p>${book.bookGenre}</p>
       <p>${book.bookStatus}</p>
-      <p>${book.bookRating}</p>`;
+      <p>${book.bookRating}</p>
+      `;
   const li = document.createElement("li");
 
   li.classList.add("p-5", 
