@@ -10,8 +10,10 @@ const bookFormElement = document.querySelector("#book-form"); //hämtar formulä
 // const bookFormRatingRadioButtonElement = document.getElementsByName("rating");
 
 // const bookFormSubmittButton = document.querySelector("#addBookButton");
-
+const addBookButton = document.querySelector(".addBookButton");
 bookFormElement.addEventListener("submit", handleSubmit); //koppla en eventlyssnare till formuläret
+addBookButton.addEventListener('click', () => showBookForm());
+
 
 function handleSubmit(e) {
   e.preventDefault();
@@ -20,7 +22,7 @@ function handleSubmit(e) {
   const bookAuthor = bookFormElement.bookAuthor.value;
   const bookGenre = bookFormElement.bookGenre.value;
   const bookStatus = bookFormElement.bookStatus.value;
-  const bookRating = Number(bookFormElement.rating.value);
+  const bookRating = Number(bookFormElement.bookRating.value);
 
   console.log(bookAuthor);
 
@@ -48,25 +50,25 @@ function showBookInfo(book){
 }
 
 function showBookForm(id){
-  bookFormElement.classlist.remove("hidden")
+  document.getElementById("form-container").classList.remove("hidden");
+  
   if (id !== undefined && id !== null){
     const book=books.find((book) =>Number(book.id)===Number(id));
     document.getElementById("formTitle").textContent=`Redigera bok`;
-    bookFormElement.bookId.id =book.bookId;
+    bookFormElement.bookId.value =book.id;
     bookFormElement.bookTitle.value = book.bookTitle;
     bookFormElement.bookAuthor.value = book.bookAuthor;
     bookFormElement.bookGenre.value = book.bookGenre;
     bookFormElement.bookRating.value = book.bookRating;
     bookFormElement.bookStatus.value = book.bookStatus;
-
-  
-  }
+    }
   else{
     document.getElementById("formTitle").textContent=`Lägg till bok`;
     bookFormElement.bookId.value = null;
     bookFormElement.reset();
   } 
-  document.getElementById("form-container").classList.add("hidden");
+  
+  document.getElementById("form-container").classList.remove("hidden");
   
 }
 
