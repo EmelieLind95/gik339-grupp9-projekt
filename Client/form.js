@@ -35,7 +35,7 @@ function handleSubmit(e) {
     bookRating,
   };
 
-  if (id) {
+  if (bookId) {
     fetch(`http://localhost:3000/users/${id}`, {
       method: "PUT",
       body: JSON.stringify(bookObject),
