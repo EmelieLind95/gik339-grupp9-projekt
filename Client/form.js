@@ -10,21 +10,24 @@ const bookFormElement = document.querySelector("#book-form"); //hämtar formulä
 // const bookFormRatingRadioButtonElement = document.getElementsByName("rating");
 
 // const bookFormSubmittButton = document.querySelector("#addBookButton");
-
+const addBookButton = document.querySelector(".addBookButton");
 bookFormElement.addEventListener("submit", handleSubmit); //koppla en eventlyssnare till formuläret
+addBookButton.addEventListener("click", () => showBookForm());
 
 function handleSubmit(e) {
   e.preventDefault();
 
+  const bookId = bookFormElement.bookId.value;
   const bookTitle = bookFormElement.bookTitle.value;
   const bookAuthor = bookFormElement.bookAuthor.value;
   const bookGenre = bookFormElement.bookGenre.value;
   const bookStatus = bookFormElement.bookStatus.value;
-  const bookRating = Number(bookFormElement.rating.value);
+  const bookRating = Number(bookFormElement.bookRating.value);
 
   console.log(bookAuthor);
 
   const bookObject = {
+    bookId,
     bookTitle,
     bookAuthor,
     bookGenre,
@@ -74,14 +77,65 @@ function showBookForm(id){
     const book=books.find((book) =>Number(book.id)===Number(id));
     document.getElementById("formTitle").textContent=`Redigera bok`
 
+  if (bookId) {
+    fetch(`http://localhost:3000/users/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(bookObject),
+      headers: {
+        "Content-Type": "Application/json",
+      },
+    }).then(() => {
+      renderBooks();
+      showBookForm(id);
+    });
+  } else {
+    console.log(bookObject);
+    fetch("http://localhost:3000/books", {
+      method: "POST",
+      body: JSON.stringify(bookObject),
+      headers: {
+        "Content-Type": "Application/json",
+      },
+    })
+      .then((result) => result.json())
+      .then((newBook) => {
+        renderBooks();
+        showBookForm(newBook.id);
+      });
   }
-  
- 
+}
+function showBookInfo(book) {
+  const booksInfo = `<button type = "button" id ="EditButton" class = "bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Redigera</button>
+   <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>`;
 }
 
-function hideBookForm(){
+function showBookForm(id) {
+  document.getElementById("form-container").classList.remove("hidden");
+
+  if (id !== undefined && id !== null) {
+    const book = books.find((book) => Number(book.id) === Number(id));
+    document.getElementById("formTitle").textContent = `Redigera bok`;
+    bookFormElement.bookId.value = book.id;
+    bookFormElement.bookTitle.value = book.bookTitle;
+    bookFormElement.bookAuthor.value = book.bookAuthor;
+    bookFormElement.bookGenre.value = book.bookGenre;
+    bookFormElement.bookRating.value = book.bookRating;
+    bookFormElement.bookStatus.value = book.bookStatus;
+  } else {
+    document.getElementById("formTitle").textContent = `Lägg till bok`;
+    bookFormElement.bookId.value = null;
+    bookFormElement.reset();
+  }
+
+  document.getElementById("form-container").classList.remove("hidden");
+}
+
+function hideBookForm() {
   bookFormElement.classList.add("hidden");
-  
 }
 
-
+function deleteBook(id) {
+  fetch(`http://localhost:3000/users/${id}`, {
+    method: "DELETE",
+  }).then(renderBooks);
+}
