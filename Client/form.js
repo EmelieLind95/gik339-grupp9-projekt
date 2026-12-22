@@ -23,6 +23,8 @@ function handleSubmit(e) {
   const bookGenre = bookFormElement.bookGenre.value;
   const bookStatus = bookFormElement.bookStatus.value;
   const bookRating = Number(bookFormElement.bookRating.value);
+  let bookStarRating; 
+  
 
   console.log(bookAuthor);
 
@@ -32,7 +34,7 @@ function handleSubmit(e) {
     bookAuthor,
     bookGenre,
     bookStatus,
-    bookRating,
+    bookRating
   };
 
   console.log(bookObject);
@@ -44,6 +46,22 @@ function handleSubmit(e) {
     },
   });
 }
+
+function addStars(book){
+    if(book.bookRating === 1){
+      return bookStarRating ='⭐'} 
+    if (book.bookRating === 2){
+      return bookStarRating = '⭐⭐'
+    }
+    if(book.bookRating === 3){
+      return bookStarRating = '⭐⭐⭐'
+    }
+    if(book.bookRating === 4){
+      return bookStarRating = '⭐⭐⭐⭐'}
+    if(book.bookRating === 5){
+      return bookStarRating = '⭐⭐⭐⭐⭐'}};
+
+
 function showBookInfo(id){
   const divBookInfo = document.getElementById("divBookInfo");
   const book = books.find((book) => Number(book.id) === Number(id));
@@ -52,6 +70,8 @@ function showBookInfo(id){
 
   // bookDetailsElement.classList.remove('hidden');
   if (book !== undefined && book !== null) {
+
+    addStars(book);
    
     divBookInfo.innerHTML =
     `<div class='book-details-header'>Bokinformation</div> 
@@ -60,7 +80,7 @@ function showBookInfo(id){
         <p>Skriven av: ${book.bookAuthor}</p>
         <p>Genre: ${book.bookGenre}</p>
         <p>Status${book.bookStatus}</p>
-        <p>Betyg: ${book.bookRating}</p>
+        <p>Betyg: ${addStars(book)}</p>
       </div>
       <div>
         <button type="button" id="editBookDetails" class="bg-cyan-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
@@ -71,43 +91,40 @@ function showBookInfo(id){
   
 }
 
-function showBookForm(id) {
-  bookFormElement.classlist.remove("hidden")
-  if (id !== undefined && id !== null){
-    const book=books.find((book) =>Number(book.id)===Number(id));
-    document.getElementById("formTitle").textContent=`Redigera bok`
-  }
-  if (bookId) {
-    fetch(`http://localhost:3000/users/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(bookObject),
-      headers: {
-        "Content-Type": "Application/json",
-      },
-    }).then(() => {
-      renderBooks();
-      showBookForm(id);
-    });
-  } else {
-    console.log(bookObject);
-    fetch("http://localhost:3000/books", {
-      method: "POST",
-      body: JSON.stringify(bookObject),
-      headers: {
-        "Content-Type": "Application/json",
-      },
-    })
-      .then((result) => result.json())
-      .then((newBook) => {
-        renderBooks();
-        showBookForm(newBook.id);
-      });
-  }
-}
-function showBookInfo(book) {
-  const booksInfo = `<button type = "button" id ="EditButton" class = "bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Redigera</button>
-   <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>`;
-}
+// function showBookForm(id) {
+//   bookFormElement.classlist.remove("hidden")
+//   if (id !== undefined && id !== null){
+//     const book=books.find((book) =>Number(book.id)===Number(id));
+//     document.getElementById("formTitle").textContent=`Redigera bok`
+//   }
+//   if (bookId) {
+//     fetch(`http://localhost:3000/users/${id}`, {
+//       method: "PUT",
+//       body: JSON.stringify(bookObject),
+//       headers: {
+//         "Content-Type": "Application/json",
+//       },
+//     }).then(() => {
+//       renderBooks();
+//       showBookForm(id);
+//     });
+//   } else {
+//     console.log(bookObject);
+//     fetch("http://localhost:3000/books", {
+//       method: "POST",
+//       body: JSON.stringify(bookObject),
+//       headers: {
+//         "Content-Type": "Application/json",
+//       },
+//     })
+//       .then((result) => result.json())
+//       .then((newBook) => {
+//         renderBooks();
+//         showBookForm(newBook.id);
+//       });
+//   }
+// }
+
 
 function showBookForm(id) {
   document.getElementById("form-container").classList.remove("hidden");
