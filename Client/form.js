@@ -71,12 +71,12 @@ function showBookInfo(id){
   
 }
 
-function showBookForm(id){
+function showBookForm(id) {
   bookFormElement.classlist.remove("hidden")
   if (id !== undefined && id !== null){
     const book=books.find((book) =>Number(book.id)===Number(id));
     document.getElementById("formTitle").textContent=`Redigera bok`
-
+  }
   if (bookId) {
     fetch(`http://localhost:3000/users/${id}`, {
       method: "PUT",
