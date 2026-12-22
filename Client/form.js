@@ -91,3 +91,9 @@ function showBookForm(id) {
 function hideBookForm() {
   bookFormElement.classList.add("hidden");
 }
+
+function deleteBook(id) {
+  fetch(`http://localhost:3000/users/${id}`, {
+    method: "DELETE",
+  }).then(renderBooks);
+}
