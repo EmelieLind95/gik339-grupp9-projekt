@@ -8,11 +8,21 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="bg-linear-to-r from-cyan-500 to-blue-500">
-    <header></header>
-    <main>
+    <header class="page-header">
+      <h1>En bok gör dig klok</h1>
+      <button type="button" class="addBookButton" onclick="showForm()">
+        <span>Lägg till bok</span>
+      </button>
+    </header>
+    <main class="container">
       <!-- Anna, Formulär C och U  START-->
       <div id="form-container" class="grid">
-        <form id="book-form" class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]">
+        <form
+          id="book-form"
+          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
+
+        >
+          <h2 id='formTitle'></h2>
           <label for="bookTitle" class="m-[1rem]">Titel</label>
           <input
             type="text"
@@ -31,7 +41,11 @@
 
           <!-- Lista med val för genre -->
           <label for="bookGenre">Välj en genre:</label>
-          <select id="bookGenre" name="bookGenre" class="bg-white rounded-xl p-[1%]">
+          <select
+            id="bookGenre"
+            name="bookGenre"
+            class="bg-white rounded-xl p-[1%]"
+          >
             <option value="Fantasy">Fantasy</option>
             <option value="crime">Deckare</option>
             <option value="fiction">Roman</option>
@@ -77,9 +91,27 @@
           <!-- <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400">Lägg till</button> -->
 
           <div id="form-buttons">
-            <button type="submit" id="saveBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400" >Spara</button>
-            <button type="reset" id="resetBookButton" class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Återställ</button>
-            <button type="button" id="cancelBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400">Avbryt</button>
+            <button
+              type="submit"
+              id="saveBookButton"
+              class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400"
+            >
+              Spara
+            </button>
+            <button
+              type="reset"
+              id="resetBookButton"
+              class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400"
+            >
+              Återställ
+            </button>
+            <button
+              type="button"
+              id="cancelBookButton"
+              class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400"
+            >
+              Avbryt
+            </button>
           </div>
         </form>
       </div>
@@ -88,6 +120,7 @@
       <!-- Frida: R och D Boklista (tre statuskolumner) START -->
       <!-- Frida: SLUT -->
     </main>
+    <main></main>
     <script src="list.js"></script>
     <script src="form.js"></script>
   </body>

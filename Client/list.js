@@ -1,6 +1,6 @@
 const applicationTitle = (document.querySelector("title").textContent =
   "Min Boklista");
-
+const books =[];
 const h1Div = document.createElement("div");
 h1Div.classList.add("grid", "grid-row-4");
 document.body.insertAdjacentElement("beforeend", h1Div);
@@ -113,7 +113,8 @@ bookStatuses.forEach((bookStatus) =>{
 async function getBooks() {
   const response = await fetch("http://localhost:3000/books");
   console.log("TEst" + response);
-  const books = await response.json();
+  const serverBooks = await response.json();
+  serverBooks.map((book)=> books.push(book));
 
   return books;
   
@@ -130,6 +131,7 @@ function renderBooks(books) {
    console.log(book);
   });
 }
+//Skapar bookelementet och lägger det i en lista, det som syns i webbläsaren. 
 function createBookElement(book) {
   const bookElement = `
       <h3>${book.bookTitle} </h3>`;
