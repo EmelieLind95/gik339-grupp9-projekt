@@ -26,10 +26,31 @@ const wrapper = document.createElement("div");
 wrapper.classList.add("grid", "grid-cols-3", "gap-1", "shadow-lg", "shadow-md");
 document.body.insertAdjacentElement("beforeend", wrapper);
 
+// const bookStatuses =["wantToRead", "currentlyReading", "read"];
+// //Här behöver man lägga in i loopen rubriker kopplade till varje status. så man lägger rubrikerna i en array också. 
+// //skapa column 
+// bookStatuses.forEach((bookStatus) =>{
+//   const ul = document.createElement("ul");
+//   ul.id = `bookList${bookStatus}`;
+//   ul.classList.add(
+//     "my-[1.5rem]",
+//     "mr-[2rem]",
+//     "ml-[2rem]",
+//     "overflow-hidden",
+//   'mb-[4rem]');
+//   wrapper.insertAdjacentElement("beforeend", ul);
+
+// });
+
 const bookStatuses =["wantToRead", "currentlyReading", "read"];
-//Här behöver man lägga in i loopen rubriker kopplade till varje status. så man lägger rubrikerna i en array också. 
-//skapa column 
+const headingsList ={wantToRead: "Vill läsa",currentlyReading: "Läser",read: "Lästa" };
+ 
 bookStatuses.forEach((bookStatus) =>{
+  const bookColumn = document.createElement('div');
+  const h2 = document.createElement('h2');
+  h2.textContent = headingsList[bookStatus];
+  h2.classList.add("text-2xl", "font-bold", "text-center", "mt-[1.5rem]");
+  
   const ul = document.createElement("ul");
   ul.id = `bookList${bookStatus}`;
   ul.classList.add(
@@ -38,9 +59,11 @@ bookStatuses.forEach((bookStatus) =>{
     "ml-[2rem]",
     "overflow-hidden",
   'mb-[4rem]');
-  wrapper.insertAdjacentElement("beforeend", ul);
-
-});
+  
+  bookColumn.insertAdjacentElement("beforeend", h2);
+  bookColumn.insertAdjacentElement("beforeend", ul);
+  wrapper.insertAdjacentElement("beforeend", bookColumn);
+  });
 // const tempList = document.createElement("ul");
 // tempList.id = "tempList";
 // tempList.classList.add('rounded-md');
