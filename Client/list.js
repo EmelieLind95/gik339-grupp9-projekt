@@ -27,7 +27,8 @@ wrapper.classList.add("grid", "grid-cols-3", "gap-1", "shadow-lg", "shadow-md");
 document.body.insertAdjacentElement("beforeend", wrapper);
 
 const bookStatuses =["wantToRead", "currentlyReading", "read"];
-
+//Här behöver man lägga in i loopen rubriker kopplade till varje status. så man lägger rubrikerna i en array också. 
+//skapa column 
 bookStatuses.forEach((bookStatus) =>{
   const ul = document.createElement("ul");
   ul.id = `bookList${bookStatus}`;
