@@ -1,18 +1,7 @@
-const bookFormElement = document.querySelector("#book-form"); //hämtar formuläret för att fylla i bokdata
-
-// const bookFormTextFieldElements = document.querySelectorAll(".textfield");
-
-// const bookFormGenreElement = document.querySelector("#bookGenre");
-
-// const bookFormStatusRadioButtonElement =
-//   document.getElementsByName("bookStatus");
-
-// const bookFormRatingRadioButtonElement = document.getElementsByName("rating");
-
-// const bookFormSubmittButton = document.querySelector("#addBookButton");
-const addBookButton = document.querySelector(".addBookButton");
+const bookFormElement = document.querySelector("#bookForm"); //hämtar formuläret för att fylla i bokdata
+const addBookButtonElement = document.querySelector("#addBookButton");
 bookFormElement.addEventListener("submit", handleSubmit); //koppla en eventlyssnare till formuläret
-addBookButton.addEventListener("click", () => showBookForm());
+addBookButtonElement.addEventListener("click", () => showBookForm());
 
 function handleSubmit(e) {
   e.preventDefault();
@@ -23,58 +12,90 @@ function handleSubmit(e) {
   const bookGenre = bookFormElement.bookGenre.value;
   const bookStatus = bookFormElement.bookStatus.value;
   const bookRating = Number(bookFormElement.bookRating.value);
-  let bookStarRating; 
-  
+  let bookStarRating;
 
   console.log(bookAuthor);
 
   const bookObject = {
-    bookId,
+    id: bookId,
     bookTitle,
     bookAuthor,
     bookGenre,
     bookStatus,
-    bookRating
+    bookRating,
   };
 
   console.log(bookObject);
-  fetch("http://localhost:3000/books", {
-    method: "POST",
-    body: JSON.stringify(bookObject),
-    headers: {
-      "Content-Type": "Application/json",
-    },
-  });
+  // fetch("http://localhost:3000/books", {
+  //   method: "POST",
+  //   body: JSON.stringify(bookObject),
+  //   headers: {
+  //     "Content-Type": "Application/json",
+  //   },
+  // });
+
+  if (bookId) {
+    fetch(`http://localhost:3000/books`, {
+      method: "PUT",
+      body: JSON.stringify(bookObject),
+      headers: {
+        "Content-Type": "Application/json",
+      },
+    }).then(() => {
+      renderBooks();
+      resetForm();
+      //showBookForm(bookId);
+    });
+  } else {
+    fetch("http://localhost:3000/books", {
+      method: "POST",
+      body: JSON.stringify(bookObject),
+      headers: {
+        "Content-Type": "Application/json",
+      },
+    })
+      .then((result) => result.json())
+      .then((newBook) => {
+        renderBooks();
+        resetForm();
+      });
+  }
 }
 
-function addStars(book){
-    if(book.bookRating === 1){
-      return bookStarRating ='⭐'} 
-    if (book.bookRating === 2){
-      return bookStarRating = '⭐⭐'
-    }
-    if(book.bookRating === 3){
-      return bookStarRating = '⭐⭐⭐'
-    }
-    if(book.bookRating === 4){
-      return bookStarRating = '⭐⭐⭐⭐'}
-    if(book.bookRating === 5){
-      return bookStarRating = '⭐⭐⭐⭐⭐'}};
+function resetForm() {
+  bookFormElement.reset();
+  bookFormElement.bookId.value = "";
+  bookFormElement.classList.add("hidden");
+  divBookInfo.innerHTML = "";
+}
+function addStars(book) {
+  if (book.bookRating === 1) {
+    return (bookStarRating = "⭐");
+  }
+  if (book.bookRating === 2) {
+    return (bookStarRating = "⭐⭐");
+  }
+  if (book.bookRating === 3) {
+    return (bookStarRating = "⭐⭐⭐");
+  }
+  if (book.bookRating === 4) {
+    return (bookStarRating = "⭐⭐⭐⭐");
+  }
+  if (book.bookRating === 5) {
+    return (bookStarRating = "⭐⭐⭐⭐⭐");
+  }
+}
 
-
-function showBookInfo(id){
+function showBookInfo(id) {
   const divBookInfo = document.getElementById("divBookInfo");
   const book = books.find((book) => Number(book.id) === Number(id));
   console.log(book);
 
-
   // bookDetailsElement.classList.remove('hidden');
   if (book !== undefined && book !== null) {
+    //addStars(book);
 
-    addStars(book);
-   
-    divBookInfo.innerHTML =
-    `<div class='book-details-header'>Bokinformation</div> 
+    divBookInfo.innerHTML = `<div class='book-details-header'>Bokinformation</div> 
     <div><h3 class="font-bold text-cyan-800">${book.bookTitle} </h3> </div>
       <div>
         <p>Skriven av: ${book.bookAuthor}</p>
@@ -84,11 +105,19 @@ function showBookInfo(id){
       </div>
       <div>
         <button type="button" id="editBookDetails" class="bg-cyan-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
-        <button type="button" id="eraseBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Radera</button>
+        <button type="button" id="deleteBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Radera</button>
       </div>
       `;
+    const deleteBookButtonElement = document.querySelector("#deleteBookButton");
+    deleteBookButtonElement.addEventListener("click", () =>
+      deleteBook(book.id),
+    );
+    const editButtonElement = document.querySelector("#editBookDetails");
+    editButtonElement.addEventListener("click", () => {
+      divBookInfo.classList.add("hidden");
+      showBookForm(book.id);
+    });
   }
-  
 }
 
 // function showBookForm(id) {
@@ -125,9 +154,8 @@ function showBookInfo(id){
 //   }
 // }
 
-
 function showBookForm(id) {
-  document.getElementById("form-container").classList.remove("hidden");
+  document.getElementById("formContainer").classList.remove("hidden");
 
   if (id !== undefined && id !== null) {
     const book = books.find((book) => Number(book.id) === Number(id));
@@ -144,7 +172,7 @@ function showBookForm(id) {
     bookFormElement.reset();
   }
 
-  document.getElementById("form-container").classList.remove("hidden");
+  document.getElementById("formContainer").classList.remove("hidden");
 }
 
 function hideBookForm() {
@@ -152,7 +180,7 @@ function hideBookForm() {
 }
 
 function deleteBook(id) {
-  fetch(`http://localhost:3000/users/${id}`, {
+  fetch(`http://localhost:3000/books/${id}`, {
     method: "DELETE",
   }).then(renderBooks);
 }

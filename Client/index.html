@@ -10,20 +10,19 @@
   <body class="bg-linear-to-r from-cyan-500 to-blue-500">
     <header class="page-header">
       <h1>En bok gör dig klok</h1>
-      <button type="button" class="addBookButton" >
+      <button type="button" id="addBookButton" class="add-book-btn">
         <span>Lägg till bok</span>
       </button>
     </header>
     <main class="container">
       <!-- Anna, Formulär C och U  START-->
-      <div id="form-container" class="grid hidden">
+      <div id="formContainer" class="grid hidden">
         <form
-          id="book-form"
-          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem] "
-
+          id="bookForm"
+          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
         >
-          <h2 id='formTitle'></h2>
-          <input type ="hidden" id="bookId" name = "bookId"/>
+          <h2 id="formTitle"></h2>
+          <input type="hidden" id="bookId" name="bookId" />
           <label for="bookTitle" class="m-[1rem]">Titel</label>
           <input
             type="text"
@@ -91,7 +90,7 @@
 
           <!-- <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400">Lägg till</button> -->
 
-          <div id="form-buttons">
+          <div id="formButtons">
             <button
               type="submit"
               id="saveBookButton"
@@ -120,7 +119,10 @@
 
       <!-- Frida: R och D Boklista (tre statuskolumner) START -->
       <!-- Frida: SLUT -->
-       <div id="divBookInfo" class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"></div>
+      <div
+        id="divBookInfo"
+        class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
+      ></div>
     </main>
     <main></main>
     <script src="list.js"></script>

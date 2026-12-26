@@ -26,8 +26,8 @@ wrapper.classList.add("grid", "grid-cols-3", "gap-1", "shadow-lg", "shadow-md");
 document.body.insertAdjacentElement("beforeend", wrapper);
 
 // const bookStatuses =["wantToRead", "currentlyReading", "read"];
-// //Här behöver man lägga in i loopen rubriker kopplade till varje status. så man lägger rubrikerna i en array också. 
-// //skapa column 
+// //Här behöver man lägga in i loopen rubriker kopplade till varje status. så man lägger rubrikerna i en array också.
+// //skapa column
 // bookStatuses.forEach((bookStatus) =>{
 //   const ul = document.createElement("ul");
 //   ul.id = `bookList${bookStatus}`;
@@ -41,15 +41,19 @@ document.body.insertAdjacentElement("beforeend", wrapper);
 
 // });
 
-const bookStatuses =["wantToRead", "currentlyReading", "read"];
-const headingsList ={wantToRead: "Vill läsa",currentlyReading: "Läser",read: "Lästa" };
- 
-bookStatuses.forEach((bookStatus) =>{
-  const bookColumn = document.createElement('div');
-  const h2 = document.createElement('h2');
+const bookStatuses = ["wantToRead", "currentlyReading", "read"];
+const headingsList = {
+  wantToRead: "Vill läsa",
+  currentlyReading: "Läser",
+  read: "Lästa",
+};
+
+bookStatuses.forEach((bookStatus) => {
+  const bookColumn = document.createElement("div");
+  const h2 = document.createElement("h2");
   h2.textContent = headingsList[bookStatus];
   h2.classList.add("text-2xl", "font-bold", "text-center", "mt-[1.5rem]");
-  
+
   const ul = document.createElement("ul");
   ul.id = `bookList${bookStatus}`;
   ul.classList.add(
@@ -57,12 +61,13 @@ bookStatuses.forEach((bookStatus) =>{
     "mr-[2rem]",
     "ml-[2rem]",
     "overflow-hidden",
-  'mb-[4rem]');
-  
+    "mb-[4rem]",
+  );
+
   bookColumn.insertAdjacentElement("beforeend", h2);
   bookColumn.insertAdjacentElement("beforeend", ul);
   wrapper.insertAdjacentElement("beforeend", bookColumn);
-  });
+});
 // const tempList = document.createElement("ul");
 // tempList.id = "tempList";
 // tempList.classList.add('rounded-md');
@@ -136,7 +141,14 @@ async function renderBooks() {
   const response = await fetch("http://localhost:3000/books");
   console.log("TEst" + response);
   const serverBooks = await response.json();
+
+  //tömmer listorna på data
+  books.length = 0;
   serverBooks.map((book) => books.push(book));
+  bookStatuses.forEach((bookStatus) => {
+    const bookLists = document.getElementById(`bookList${bookStatus}`);
+    bookLists.innerHTML = "";
+  });
   books.forEach((book) => {
     createBookElement(book);
     console.log(book);
@@ -155,7 +167,7 @@ function createBookElement(book) {
   // <p>${book.bookStatus}</p>
   // <p>${book.bookRating}</p>
   const li = document.createElement("li");
-  li.addEventListener('click', () => showBookInfo(book.id));
+  li.addEventListener("click", () => showBookInfo(book.id));
 
   li.classList.add(
     "p-5",
