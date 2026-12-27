@@ -2,6 +2,27 @@ const bookFormElement = document.querySelector("#bookForm"); //hämtar formulär
 const addBookButtonElement = document.querySelector("#addBookButton");
 bookFormElement.addEventListener("submit", handleSubmit); //koppla en eventlyssnare till formuläret
 addBookButtonElement.addEventListener("click", () => showBookForm());
+const popUpMessage = document.getElementById("popUpMessage");
+console.log(popUpMessage);
+
+const genreColors={
+  Fantasy:"bg-green-700 text-white",
+  crime:"bg-amber-400 text-amber-950",
+  fiction:"bg-rose-200 text-rose-900",
+  adventure:"bg-red-600 text-white"
+};
+
+function showMessage(message){
+  popUpMessage.textContent=message;
+  popUpMessage.classList.remove("hidden");
+  setTimeout(hideMessage, 3000)
+
+}
+// showMessage("boken har lagts till");
+function hideMessage(){
+  popUpMessage.classList.add("hidden");
+
+}
 
 function handleSubmit(e) {
   e.preventDefault();
@@ -45,6 +66,7 @@ function handleSubmit(e) {
       renderBooks();
       resetForm();
       //showBookForm(bookId);
+      showMessage("Boken har uppdaterats");
     });
   } else {
     fetch("http://localhost:3000/books", {
@@ -58,6 +80,7 @@ function handleSubmit(e) {
       .then((newBook) => {
         renderBooks();
         resetForm();
+        showMessage("Boken har lagts till");
       });
   }
 }
@@ -99,7 +122,7 @@ function showBookInfo(id) {
     <div><h3 class="font-bold text-cyan-800">${book.bookTitle} </h3> </div>
       <div>
         <p>Skriven av: ${book.bookAuthor}</p>
-        <p>Genre: ${book.bookGenre}</p>
+        <p>Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${book.bookGenre}</span></p>
         <p>Status${book.bookStatus}</p>
         <p>Betyg: ${addStars(book)}</p>
       </div>
@@ -183,4 +206,5 @@ function deleteBook(id) {
   fetch(`http://localhost:3000/books/${id}`, {
     method: "DELETE",
   }).then(renderBooks);
+  showMessage("Boken har tagits bort");
 }

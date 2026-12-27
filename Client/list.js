@@ -52,7 +52,7 @@ bookStatuses.forEach((bookStatus) => {
   const bookColumn = document.createElement("div");
   const h2 = document.createElement("h2");
   h2.textContent = headingsList[bookStatus];
-  h2.classList.add("text-2xl", "font-bold", "text-center", "mt-[1.5rem]");
+  h2.classList.add("text-2xl", "font-bold", "font-sans","italic" ,"text-taupe-200","text-center", "mt-[1.5rem]");
 
   const ul = document.createElement("ul");
   ul.id = `bookList${bookStatus}`;
