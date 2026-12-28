@@ -114,20 +114,19 @@ function showBookInfo(id) {
   const book = books.find((book) => Number(book.id) === Number(id));
   console.log(book);
 
-  // bookDetailsElement.classList.remove('hidden');
   if (book !== undefined && book !== null) {
-    //addStars(book);
 
-    divBookInfo.innerHTML = `<div class='book-details-header'>Bokinformation</div> 
-    <div><h3 class="font-bold text-cyan-800">${book.bookTitle} </h3> </div>
+    divBookInfo.classList.remove("hidden");
+    divBookInfo.innerHTML = `<div class='book-details-header underline text-center'>Bokinformation</div> 
+    <div><h3 class="font-bold text-cyan-800 p-[1rem] text-center p-[1rem]">${book.bookTitle} </h3> </div>
       <div>
-        <p>Skriven av: ${book.bookAuthor}</p>
-        <p>Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${book.bookGenre}</span></p>
-        <p>Status${book.bookStatus}</p>
-        <p>Betyg: ${addStars(book)}</p>
+        <p class="p-[0.5rem] text-center">Skriven av: ${book.bookAuthor}</p>
+        <p class="p-[0.5rem] text-center">Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${book.bookGenre}</span></p>
+        <p class="p-[0.5rem] text-center">Status: ${book.bookStatus}</p>
+        <p class="p-[0.5rem] text-center"">Betyg: ${addStars(book)}</p>
       </div>
-      <div>
-        <button type="button" id="editBookDetails" class="bg-cyan-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
+      <div class="flex justify-center gap-[0.5rem] p-[1rem]">
+        <button type="button" id="editBookDetails" class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
         <button type="button" id="deleteBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Radera</button>
       </div>
       `;
@@ -195,7 +194,7 @@ function showBookForm(id) {
     bookFormElement.reset();
   }
 
-  document.getElementById("formContainer").classList.remove("hidden");
+  // document.getElementById("formContainer").classList.remove("hidden");
 }
 
 function hideBookForm() {

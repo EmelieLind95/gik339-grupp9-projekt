@@ -1,28 +1,36 @@
 const applicationTitle = (document.querySelector("title").textContent =
   "Min Boklista");
 const books = [];
-const h1Div = document.createElement("div");
-h1Div.classList.add("grid", "grid-row-4");
-document.body.insertAdjacentElement("beforeend", h1Div);
+const h2Div = document.createElement("div");
+h2Div.classList.add("grid", "grid-row-4");
+document.body.insertAdjacentElement("beforeend", h2Div);
 
-const h1 = document.createElement("h1");
-h1.textContent = applicationTitle;
-h1.classList.add(
-  "font-bold",
+const h2 = document.createElement("h2");
+h2.textContent = applicationTitle;
+h2.classList.add(
   "mb-4",
-  "text-9x1",
+  "text-[2rem]",
   "text-taupe-200",
   "text-center",
   "block-min",
   "w-2x1",
-  "p-[4rem]",
+  'pt-[3rem]',
+  'mt-[2rem]',
+  // 'underline',
+  // 'decoration-orange-400',
+  // 'decoration-[0.5rem]'
   // "overflow-hidden",
 );
-h1Div.insertAdjacentElement("afterbegin", h1);
+h2Div.insertAdjacentElement("afterbegin", h2);
 
 //wrapper och en lista per status
 const wrapper = document.createElement("div");
-wrapper.classList.add("grid", "grid-cols-3", "gap-1", "shadow-lg", "shadow-md");
+wrapper.classList.add(
+  "grid", 
+  "lg:grid-cols-3", 
+  "gap-1", 
+  "shadow-lg",
+  'items-start');
 document.body.insertAdjacentElement("beforeend", wrapper);
 
 // const bookStatuses =["wantToRead", "currentlyReading", "read"];
@@ -52,7 +60,17 @@ bookStatuses.forEach((bookStatus) => {
   const bookColumn = document.createElement("div");
   const h2 = document.createElement("h2");
   h2.textContent = headingsList[bookStatus];
-  h2.classList.add("text-2xl", "font-bold", "font-sans","italic" ,"text-taupe-200","text-center", "mt-[1.5rem]");
+  h2.classList.add(
+    'font-bold',
+    "text-2xl",  
+    "font-sans","italic" ,
+    "text-taupe-200",
+    "text-center", 
+    "mt-[1.5rem]",
+    'underline',
+    'decoration-orange-400',
+    'decoration-[0.5rem]'
+  );
 
   const ul = document.createElement("ul");
   ul.id = `bookList${bookStatus}`;
@@ -60,8 +78,7 @@ bookStatuses.forEach((bookStatus) => {
     "my-[1.5rem]",
     "mr-[2rem]",
     "ml-[2rem]",
-    "overflow-hidden",
-    "mb-[4rem]",
+    "overflow-hidden"
   );
 
   bookColumn.insertAdjacentElement("beforeend", h2);
@@ -161,8 +178,8 @@ async function renderBooks() {
 function createBookElement(book) {
   console.log(book.id);
   const bookElement = `
-      <h3>${book.bookTitle} </h3>`;
-  // <p>${book.bookAuthor} </p>
+      <h3 class='h-[3rem] text-cyan-800 text-lg mb-[0.5rem]'>${book.bookTitle} </h3>
+      <p class='text-cyan-800 mt-[0.5rem]'>Av: ${book.bookAuthor} </p>`;
   // <p>${book.bookGenre}</p>
   // <p>${book.bookStatus}</p>
   // <p>${book.bookRating}</p>
@@ -170,13 +187,15 @@ function createBookElement(book) {
   li.addEventListener("click", () => showBookInfo(book.id));
 
   li.classList.add(
-    "p-5",
+    'h-[10rem]',
+    'p-4',
     "bg-cyan-100",
     "text-center",
     "hover:bg-orange-200",
     "rounded-xl",
     "border-orange-400",
     "border-7",
+    'h-[9rem]'
   );
 
   li.insertAdjacentHTML("beforeend", bookElement);

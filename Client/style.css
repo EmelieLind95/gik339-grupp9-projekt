@@ -1,3 +1,7 @@
 li + li {
     margin-top: 2rem;
 }
+
+input[type=radio]{
+    accent-color: darkcyan;
+}

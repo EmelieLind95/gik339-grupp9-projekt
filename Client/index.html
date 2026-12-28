@@ -7,12 +7,14 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-linear-to-r from-cyan-500 to-blue-500">
+  <body class="bg-linear-to-r from-cyan-500 to-blue-500 dark:bg-linear-to-r from cyan-800 to blue-800 text-cyan-900">
     <header class="page-header">
-      <h1>En bok gör dig klok</h1>
-      <button type="button" id="addBookButton" class="add-book-btn">
+      <h1 class="p-[4rem] text-[2rem] w-2x1 text-white text-center">En bok gör dig klok</h1>
+      <div class="bg-orange-400 h-[2.5rem] grid justify-center text-[1rem]">
+      <button type="button" id="addBookButton" class="add-book-btn bg-orange-400 text-cyan-100 hover:text-cyan-500">
         <span>Lägg till bok</span>
       </button>
+      </div>
     </header>
     <main class="container">
       <!-- Anna, Formulär C och U  START-->
@@ -21,38 +23,46 @@
           id="bookForm"
           class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
         >
-          <h2 id="formTitle"></h2>
-          <input type="hidden" id="bookId" name="bookId" />
-          <label for="bookTitle" class="m-[1rem]">Titel</label>
-          <input
-            type="text"
-            id="bookTitle"
-            name="bookTitle"
-            class="textfield bg-white rounded-xl hover:bg-cyan-300"
-          />
-
+          <h2 id="formTitle" class="text-center text-cyan-800 mb-[1rem] underline mb-[2rem]"></h2>
+          <div class="grid grid-cols-3 gap-[8rem]">
+            <div>
+            <input type="hidden" id="bookId" name="bookId" />
+            <label for="bookTitle" class="m-[1rem]">Titel</label>
+            <input
+              type="text"
+              id="bookTitle"
+              name="bookTitle"
+              class="textfield bg-white rounded-xl hover:bg-cyan-200"
+            />
+            </div>
+          <div class="">
           <label for="bookAuthor" class="mt-[1rem]">Författare</label>
           <input
             type="text"
             id="bookAuthor"
             name="bookAuthor"
-            class="textfield bg-white rounded-xl mb-[1rem] hover:bg-cyan-300"
+            class="textfield bg-white rounded-xl mb-[1rem] hover:bg-cyan-200"
           />
+          </div>
 
           <!-- Lista med val för genre -->
+          <div class="flex grow mb-[2rem]">
+          <div class="">
           <label for="bookGenre">Välj en genre:</label>
           <select
             id="bookGenre"
             name="bookGenre"
-            class="bg-white rounded-xl p-[1%]"
+            class="bg-white rounded-xl hover:bg-cyan-200 mb-[1rem]"
           >
-            <option value="Fantasy">Fantasy</option>
-            <option value="crime">Deckare</option>
-            <option value="fiction">Roman</option>
-            <option value="adventure">Äventyr</option>
+            <option value="Fantasy" class="bg-white">Fantasy</option>
+            <option value="crime" class="bg-white">Deckare</option>
+            <option value="fiction" class="bg-white">Roman</option>
+            <option value="adventure" class="bg-white">Äventyr</option>
           </select>
-
+          </div>
+          </div>
           <!-- Radiobuttons för att välja bokstatus. -->
+          <div class="justify-center">
           <fieldset id="bookStatusSet" class="mt-[1rem] mb-[1rem]">
             <legend>Status</legend>
             <input
@@ -72,6 +82,7 @@
             <input id="read" type="radio" name="bookStatus" value="read" />
             <label for="read">Läst</label>
           </fieldset>
+          </div>
 
           <!-- Fem stjärnor/böcker att välja mellan för rating-->
           <fieldset id="bookRatingSet">
@@ -87,10 +98,11 @@
             <input id="bookRating5" type="radio" name="bookRating" value="5" />
             <label for="bookRating5">5</label>
           </fieldset>
+          </div>
 
           <!-- <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400">Lägg till</button> -->
 
-          <div id="formButtons">
+          <div id="formButtons" class="flex justify-center gap-[0.5rem]">
             <button
               type="submit"
               id="saveBookButton"
@@ -119,9 +131,9 @@
 
       <!-- Frida: R och D Boklista (tre statuskolumner) START -->
       <!-- Frida: SLUT -->
-      <div
+      <div 
         id="divBookInfo"
-        class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
+        class="hidden bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
       ></div>
       <div id="popUpMessage" role="status"  
         class="bg-cyan-800 text-white rounded-xl top-4 left-1/2 -translate-x-1/2 opacity-75 px-4 py-3 z-50 fixed hidden">
