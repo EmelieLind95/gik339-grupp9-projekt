@@ -179,8 +179,8 @@ function createBookElement(book) {
   console.log(book.id);
   const bookElement = `
       <h3 class='h-[3rem] text-cyan-800 text-lg mb-[0.5rem]'>${book.bookTitle} </h3>
-      <p class='text-cyan-800 mt-[0.5rem]'>Av: ${book.bookAuthor} </p>`;
-  // <p>${book.bookGenre}</p>
+      <p class='text-cyan-800 mt-[0.5rem]'>Av: ${book.bookAuthor} </p>
+      <p><span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${genreNames[book.bookGenre]}</span></p>`;
   // <p>${book.bookStatus}</p>
   // <p>${book.bookRating}</p>
   const li = document.createElement("li");

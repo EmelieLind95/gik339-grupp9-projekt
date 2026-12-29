@@ -11,7 +11,12 @@ const genreColors={
   fiction:"bg-rose-200 text-rose-900",
   adventure:"bg-red-600 text-white"
 };
-
+const genreNames ={
+  Fantasy:"Fantasy",
+  crime:"Deckare",
+  fiction:"Roman",
+  adventure:"Äventyr"
+}
 function showMessage(message){
   popUpMessage.textContent=message;
   popUpMessage.classList.remove("hidden");
@@ -121,7 +126,7 @@ function showBookInfo(id) {
     <div><h3 class="font-bold text-cyan-800 p-[1rem] text-center p-[1rem]">${book.bookTitle} </h3> </div>
       <div>
         <p class="p-[0.5rem] text-center">Skriven av: ${book.bookAuthor}</p>
-        <p class="p-[0.5rem] text-center">Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${book.bookGenre}</span></p>
+        <p class="p-[0.5rem] text-center">Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${genreNames[book.bookGenre]}</span></p>
         <p class="p-[0.5rem] text-center">Status: ${book.bookStatus}</p>
         <p class="p-[0.5rem] text-center"">Betyg: ${addStars(book)}</p>
       </div>
@@ -204,6 +209,15 @@ function hideBookForm() {
 function deleteBook(id) {
   fetch(`http://localhost:3000/books/${id}`, {
     method: "DELETE",
-  }).then(renderBooks);
-  showMessage("Boken har tagits bort");
+  }).then((response) => {
+    if (response.ok) {
+      renderBooks();
+      showMessage("Boken har tagits bort");
+    } else {
+      showMessage("Boken kunde inte tas bort");
+    }
+  });
+  
+  // .then(renderBooks);
+  // showMessage("Boken har tagits bort");
 }
