@@ -9,50 +9,51 @@
   </head>
   <body class="bg-linear-to-r from-cyan-500 to-blue-500 dark:bg-linear-to-r from cyan-800 to blue-800 text-cyan-900">
     <header class="page-header">
-      <h1 class="p-[4rem] text-[2rem] w-2x1 text-white text-center">En bok gör dig klok</h1>
+      <h1 class="p-[4rem] text-[2.2rem] text-white text-center">En bok gör dig klok</h1>
       <div class="bg-orange-400 h-[2.5rem] grid justify-center text-[1rem]">
       <button type="button" id="addBookButton" class="add-book-btn bg-orange-400 text-cyan-100 hover:text-cyan-500">
         <span>Lägg till bok</span>
       </button>
       </div>
     </header>
-    <main class="container">
+    <!-- behövde radera container från main och mx auto -->
+    <main class="">
       <!-- Anna, Formulär C och U  START-->
-      <div id="formContainer" class="grid hidden">
+      <div id="formContainer" class="flex hidden justify-center items-center ">
         <form
           id="bookForm"
-          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
+          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[4rem] w-full"
         >
-          <h2 id="formTitle" class="text-center text-cyan-800 mb-[1rem] underline mb-[2rem]"></h2>
-          <div class="grid grid-cols-3 gap-[8rem]">
-            <div>
+          <h2 id="formTitle" class="text-center text-cyan-800 mb-[2rem] underline"></h2>
+          <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-[1rem] my-[2rem]">
+            <div class="mb-[2rem]">
             <input type="hidden" id="bookId" name="bookId" />
-            <label for="bookTitle" class="m-[1rem]">Titel</label>
+            <label for="bookTitle" class="">Titel:</label>
             <input
               type="text"
               id="bookTitle"
               name="bookTitle"
-              class="textfield bg-white rounded-xl hover:bg-cyan-200"
+              class="textfield w-full bg-white rounded-xl hover:bg-cyan-200"
             />
             </div>
           <div class="">
-          <label for="bookAuthor" class="mt-[1rem]">Författare</label>
+          <label for="bookAuthor">Författare:</label>
           <input
             type="text"
             id="bookAuthor"
             name="bookAuthor"
-            class="textfield bg-white rounded-xl mb-[1rem] hover:bg-cyan-200"
+            class="textfield bg-white rounded-xl w-full hover:bg-cyan-200"
           />
           </div>
+    
 
           <!-- Lista med val för genre -->
-          <div class="flex grow mb-[2rem]">
           <div class="">
           <label for="bookGenre">Välj en genre:</label>
           <select
             id="bookGenre"
             name="bookGenre"
-            class="bg-white rounded-xl hover:bg-cyan-200 mb-[1rem]"
+            class="bg-white rounded-xl hover:bg-cyan-200 p-1 w-full"
           >
             <option value="Fantasy" class="bg-white">Fantasy</option>
             <option value="crime" class="bg-white">Deckare</option>
@@ -60,11 +61,12 @@
             <option value="adventure" class="bg-white">Äventyr</option>
           </select>
           </div>
-          </div>
+
+        
           <!-- Radiobuttons för att välja bokstatus. -->
-          <div class="justify-center">
-          <fieldset id="bookStatusSet" class="mt-[1rem] mb-[1rem]">
-            <legend>Status</legend>
+          <div class="grid gap-[2rem] justify-center lg:col-span-3 text-center">
+          <fieldset id="bookStatusSet" class="">
+            <legend class="w-full text-center">Status:</legend>
             <input
               id="wantToRead"
               type="radio"
@@ -85,8 +87,9 @@
           </div>
 
           <!-- Fem stjärnor/böcker att välja mellan för rating-->
+           <div class="grid my-[2rem] gap-[2rem] justify-center lg: col-span-3">
           <fieldset id="bookRatingSet">
-            <legend>Omdöme för läst bok</legend>
+            <legend>Omdöme för läst bok:</legend>
             <input id="bookRating1" type="radio" name="bookRating" value="1" />
             <label for="bookRating1">1</label>
             <input id="bookRating2" type="radio" name="bookRating" value="2" />
@@ -99,10 +102,12 @@
             <label for="bookRating5">5</label>
           </fieldset>
           </div>
+          </div>
+  
 
           <!-- <button id="addBookButton" class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400">Lägg till</button> -->
 
-          <div id="formButtons" class="flex justify-center gap-[0.5rem]">
+          <div id="formButtons" class="flex justify-center gap-[0.5rem] mt-3">
             <button
               type="submit"
               id="saveBookButton"

@@ -9,8 +9,8 @@ const h2 = document.createElement("h2");
 h2.textContent = applicationTitle;
 h2.classList.add(
   "mb-4",
-  "text-[2rem]",
-  "text-taupe-200",
+  "text-[1.8rem]",
+  "text-white",
   "text-center",
   "block-min",
   "w-2x1",
