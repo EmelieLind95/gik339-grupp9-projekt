@@ -6,16 +6,29 @@ const popUpMessage = document.getElementById("popUpMessage");
 console.log(popUpMessage);
 
 const genreColors={
-  Fantasy:"bg-green-700 text-white",
+  Fantasy:"bg-green-500 text-white",
   crime:"bg-amber-400 text-amber-950",
   fiction:"bg-rose-200 text-rose-900",
-  adventure:"bg-red-600 text-white"
+  adventure:"bg-red-500 text-white"
 };
 const genreNames ={
   Fantasy:"Fantasy",
   crime:"Deckare",
   fiction:"Roman",
   adventure:"Äventyr"
+}
+
+const genreUnderlineColors ={
+  Fantasy:"decoration-green-500",
+  crime:"decoration-amber-400",
+  fiction:"decoration-rose-400",
+  adventure:"decoration-red-500"
+}
+
+const bookStatusInfo ={
+  wantToRead: "Vill läsa",
+  currentlyReading: "Läser",
+  read: "Läst",
 }
 function showMessage(message){
   popUpMessage.textContent=message;
@@ -123,18 +136,19 @@ function showBookInfo(id) {
 
     divBookInfo.classList.remove("hidden");
     divBookInfo.innerHTML = `<div class='book-details-header underline text-center'>Bokinformation</div> 
-    <div><h3 class="font-bold text-cyan-800 p-[1rem] text-center p-[1rem]">${book.bookTitle} </h3> </div>
+    <div><h3 class="font-bold text-cyan-800 p-[1rem] text-center p-[1rem] dark:text-cyan-200">${book.bookTitle} </h3> </div>
       <div>
         <p class="p-[0.5rem] text-center">Skriven av: ${book.bookAuthor}</p>
         <p class="p-[0.5rem] text-center">Genre: <span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${genreNames[book.bookGenre]}</span></p>
-        <p class="p-[0.5rem] text-center">Status: ${book.bookStatus}</p>
+        <p class="p-[0.5rem] text-center">Status: <span class="p-[0.5rem] text-center"> ${bookStatusInfo[book.bookStatus]}</span></p>
         <p class="p-[0.5rem] text-center"">Betyg: ${addStars(book)}</p>
       </div>
       <div class="flex justify-center gap-[0.5rem] p-[1rem]">
-        <button type="button" id="editBookDetails" class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Redigera</button>
-        <button type="button" id="deleteBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400" >Radera</button>
+        <button type="button" id="editBookDetails" class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400 text-black" >Redigera</button>
+        <button type="button" id="deleteBookButton" class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400 text-black" >Radera</button>
       </div>
       `;
+      
     const deleteBookButtonElement = document.querySelector("#deleteBookButton");
     deleteBookButtonElement.addEventListener("click", () =>
       deleteBook(book.id),
@@ -143,7 +157,10 @@ function showBookInfo(id) {
     editButtonElement.addEventListener("click", () => {
       divBookInfo.classList.add("hidden");
       showBookForm(book.id);
+      const bookForm = document.getElementById('bookForm');
+      bookForm.scrollIntoView()
     });
+    divBookInfo.scrollIntoView();
   }
 }
 

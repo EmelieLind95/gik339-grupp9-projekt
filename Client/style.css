@@ -5,3 +5,9 @@ li + li {
 input[type=radio]{
     accent-color: darkcyan;
 }
+
+@media (prefers-color-scheme: dark){
+    input[type=radio]{
+    accent-color: rgb(222, 111, 6);
+}
+}

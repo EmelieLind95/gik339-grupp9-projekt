@@ -16,6 +16,7 @@ h2.classList.add(
   "w-2x1",
   'pt-[3rem]',
   'mt-[2rem]',
+  'dark:text-cyan-100'
   // 'underline',
   // 'decoration-orange-400',
   // 'decoration-[0.5rem]'
@@ -69,7 +70,9 @@ bookStatuses.forEach((bookStatus) => {
     "mt-[1.5rem]",
     'underline',
     'decoration-orange-400',
-    'decoration-[0.5rem]'
+    'decoration-[0.5rem]',
+    'dark:text-cyan-100',
+    'dark:decoration-orange-700'
   );
 
   const ul = document.createElement("ul");
@@ -178,25 +181,34 @@ async function renderBooks() {
 function createBookElement(book) {
   console.log(book.id);
   const bookElement = `
-      <h3 class='h-[3rem] text-cyan-800 text-lg mb-[0.5rem]'>${book.bookTitle} </h3>
-      <p class='text-cyan-800 mt-[0.5rem]'>Av: ${book.bookAuthor} </p>
-      <p><span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${genreNames[book.bookGenre]}</span></p>`;
+      <h3> <span class='${genreUnderlineColors[book.bookGenre]} underline decoration-[0.1rem] underline-offset-8 h-[3rem] text-cyan-800 text-lg mb-[0.5rem] dark:text-cyan-200'>${book.bookTitle} </h3>
+      <p class='text-cyan-800 mt-[0.5rem] dark:text-cyan-100'>Av: ${book.bookAuthor} </p>
+      <p class="dark:text-cyan-200"><span class="${genreColors[book.bookGenre]} px-3 py-1 rounded-full">${genreNames[book.bookGenre]}</span></p>`;
   // <p>${book.bookStatus}</p>
   // <p>${book.bookRating}</p>
   const li = document.createElement("li");
   li.addEventListener("click", () => showBookInfo(book.id));
 
   li.classList.add(
-    'h-[10rem]',
-    'p-4',
+    'min-h-[10rem]',
     "bg-cyan-100",
     "text-center",
     "hover:bg-orange-200",
     "rounded-xl",
     "border-orange-400",
     "border-7",
-    'h-[9rem]'
+    'p-10',
+    'md:p-10',
+    'md:ml-[10rem]',
+    'md:mr-[10rem]',
+    'lg:p-9',
+    'lg:m-0',
+    'dark:border-orange-700',
+    'dark:bg-cyan-800',
+    'dark:hover:bg-orange-900'
   );
+
+
 
   li.insertAdjacentHTML("beforeend", bookElement);
   const list = document.getElementById(`bookList${book.bookStatus}`);

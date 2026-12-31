@@ -7,11 +7,11 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-linear-to-r from-cyan-500 to-blue-500 dark:bg-linear-to-r from cyan-800 to blue-800 text-cyan-900">
+  <body class="bg-linear-to-r from-cyan-500 to-blue-500 dark:from-black dark:to-cyan-900 dark:text-cyan-200">
     <header class="page-header">
-      <h1 class="p-[4rem] text-[2.2rem] text-white text-center">En bok gör dig klok</h1>
-      <div class="bg-orange-400 h-[2.5rem] grid justify-center text-[1rem]">
-      <button type="button" id="addBookButton" class="add-book-btn bg-orange-400 text-cyan-100 hover:text-cyan-500">
+      <h1 class="p-[4rem] text-[2.2rem] text-white text-center dark:text-cyan-200">En bok gör dig klok</h1>
+      <div class="bg-orange-400 h-[2.5rem] grid justify-center text-[1rem] dark:bg-orange-700">
+      <button type="button" id="addBookButton" class="add-book-btn bg-orange-400 text-cyan-100 hover:text-cyan-500 dark:bg-orange-700 dark:text-cyan-200 dark:hover:text-cyan-700">
         <span>Lägg till bok</span>
       </button>
       </div>
@@ -22,18 +22,18 @@
       <div id="formContainer" class="flex hidden justify-center items-center ">
         <form
           id="bookForm"
-          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[4rem] w-full"
+          class="bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[4rem] w-full dark:bg-cyan-800"
         >
-          <h2 id="formTitle" class="text-center text-cyan-800 mb-[2rem] underline"></h2>
-          <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-[1rem] my-[2rem]">
-            <div class="mb-[2rem]">
+          <h2 id="formTitle" class="text-center text-cyan-800 mb-[2rem] underline dark:text-cyan-100"></h2>
+          <div class="grid grid-cols-1 gap-[1rem] my-[2rem] lg:grid-cols-3">
+            <div class="">
             <input type="hidden" id="bookId" name="bookId" />
             <label for="bookTitle" class="">Titel:</label>
             <input
               type="text"
               id="bookTitle"
               name="bookTitle"
-              class="textfield w-full bg-white rounded-xl hover:bg-cyan-200"
+              class="textfield w-full bg-white rounded-xl indent-[0.5rem] dark:text-cyan-900 hover:bg-cyan-200"
             />
             </div>
           <div class="">
@@ -42,7 +42,7 @@
             type="text"
             id="bookAuthor"
             name="bookAuthor"
-            class="textfield bg-white rounded-xl w-full hover:bg-cyan-200"
+            class="textfield bg-white rounded-xl w-full indent-[0.5rem] hover:bg-cyan-200 dark:text-cyan-900"
           />
           </div>
     
@@ -53,7 +53,7 @@
           <select
             id="bookGenre"
             name="bookGenre"
-            class="bg-white rounded-xl hover:bg-cyan-200 p-1 w-full"
+            class="bg-white rounded-xl hover:bg-cyan-200 p-1 w-full indent-[0.2rem] dark:text-cyan-900"
           >
             <option value="Fantasy" class="bg-white">Fantasy</option>
             <option value="crime" class="bg-white">Deckare</option>
@@ -64,7 +64,7 @@
 
         
           <!-- Radiobuttons för att välja bokstatus. -->
-          <div class="grid gap-[2rem] justify-center lg:col-span-3 text-center">
+          <div class="grid justify-center lg:col-span-3 text-center">
           <fieldset id="bookStatusSet" class="">
             <legend class="w-full text-center">Status:</legend>
             <input
@@ -87,9 +87,9 @@
           </div>
 
           <!-- Fem stjärnor/böcker att välja mellan för rating-->
-           <div class="grid my-[2rem] gap-[2rem] justify-center lg: col-span-3">
+           <div class="grid my-[2rem] justify-center lg:col-span-3">
           <fieldset id="bookRatingSet">
-            <legend>Omdöme för läst bok:</legend>
+            <legend class="w-full text-center">Omdöme för läst bok:</legend>
             <input id="bookRating1" type="radio" name="bookRating" value="1" />
             <label for="bookRating1">1</label>
             <input id="bookRating2" type="radio" name="bookRating" value="2" />
@@ -111,21 +111,21 @@
             <button
               type="submit"
               id="saveBookButton"
-              class="bg-cyan-400 p-[0.5rem] rounded-xl hover:bg-orange-400"
+              class="bg-cyan-400 p-[0.5rem] rounded-xl text-black hover:bg-orange-400"
             >
               Spara
             </button>
             <button
               type="reset"
               id="resetBookButton"
-              class="bg-indigo-500 p-[0.5rem] rounded-xl hover:bg-orange-400"
+              class="bg-indigo-500 p-[0.5rem] rounded-xl text-black hover:bg-orange-400"
             >
               Återställ
             </button>
             <button
               type="button"
               id="cancelBookButton"
-              class="bg-rose-500 p-[0.5rem] rounded-xl hover:bg-orange-400"
+              class="bg-rose-500 text-black p-[0.5rem] rounded-xl text-black hover:bg-orange-400"
             >
               Avbryt
             </button>
@@ -138,13 +138,12 @@
       <!-- Frida: SLUT -->
       <div 
         id="divBookInfo"
-        class="hidden bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem]"
+        class="hidden bg-cyan-100 p-[1rem] m-[1rem] rounded-xl p-[2rem] dark:bg-cyan-700"
       ></div>
       <div id="popUpMessage" role="status"  
         class="bg-cyan-800 text-white rounded-xl top-4 left-1/2 -translate-x-1/2 opacity-75 px-4 py-3 z-50 fixed hidden">
          </div>
     </main>
-    <main></main>
     <script src="list.js"></script>
     <script src="form.js"></script>
   </body>
