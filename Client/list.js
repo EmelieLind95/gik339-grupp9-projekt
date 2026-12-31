@@ -5,9 +5,9 @@ const h2Div = document.createElement("div");
 h2Div.classList.add("grid", "grid-row-4");
 document.body.insertAdjacentElement("beforeend", h2Div);
 
-const h2 = document.createElement("h2");
-h2.textContent = applicationTitle;
-h2.classList.add(
+const h2MyBooklist = document.createElement("h2");
+h2MyBooklist.textContent = applicationTitle;
+h2MyBooklist.classList.add(
   "mb-4",
   "text-[1.8rem]",
   "text-white",
@@ -22,7 +22,7 @@ h2.classList.add(
   // 'decoration-[0.5rem]'
   // "overflow-hidden",
 );
-h2Div.insertAdjacentElement("afterbegin", h2);
+h2Div.insertAdjacentElement("afterbegin", h2MyBooklist);
 
 //wrapper och en lista per status
 const wrapper = document.createElement("div");
@@ -72,7 +72,7 @@ bookStatuses.forEach((bookStatus) => {
     'decoration-orange-400',
     'decoration-[0.5rem]',
     'dark:text-cyan-100',
-    'dark:decoration-orange-700'
+    'dark:decoration-orange-800'
   );
 
   const ul = document.createElement("ul");
@@ -203,7 +203,7 @@ function createBookElement(book) {
     'md:mr-[10rem]',
     'lg:p-9',
     'lg:m-0',
-    'dark:border-orange-700',
+    'dark:border-orange-800',
     'dark:bg-cyan-800',
     'dark:hover:bg-orange-900'
   );
